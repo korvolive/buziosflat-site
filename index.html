@@ -49,7 +49,7 @@
 :root{
   --sand:#EAF6FA; --sand-2:#D3ECF4; --paper:#FBFEFF;
   --sea:#0E78A8; --sea-deep:#0A4D73; --surf:#3EC1D3;
-  --ink:#12303F; --ink-2:#456776; --line:#C7E2EC;
+  --ink:#12303F; --ink-2:#2F4D5C; --line:#C7E2EC;
   --wa:#1E9E57;
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Figtree","Segoe UI",system-ui,sans-serif;
@@ -65,9 +65,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700}
 h3{font-size:1.3rem;font-weight:700}
 p{margin:0}
 a{color:inherit}
-section{padding-block:3.5rem}
-.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:600}
-.eyebrow-lg{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;letter-spacing:.06em;line-height:1.15}
+section{padding-block:clamp(3.5rem,7vw,5.5rem)}
 .head{display:grid;gap:.4rem;max-width:44rem}
 .head p.sub{color:var(--ink-2);margin-top:.4rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.25rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .15s;cursor:pointer;font-family:inherit;font-size:1rem}
@@ -79,7 +77,7 @@ section{padding-block:3.5rem}
 .btn-sm{padding:.55rem 1rem;font-size:.9rem}
 
 /* topo */
-header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header{position:sticky;top:0;z-index:9;background:var(--paper);box-shadow:0 2px 14px rgba(10,77,115,.08);padding-top:env(safe-area-inset-top,0px)}
 .bar{display:flex;align-items:center;gap:1rem;padding-block:.7rem}
 .logo{font-family:var(--display);font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;white-space:nowrap;text-decoration:none}
 .logo-txt{display:flex;flex-direction:column;line-height:1.15}
@@ -87,51 +85,57 @@ header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--paper)
 nav{display:flex;gap:1.1rem;margin-left:auto;font-size:.92rem}
 nav a{text-decoration:none;color:var(--ink-2)}
 nav a:hover{color:var(--sea)}
-.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.langs{display:flex;background:var(--sand);border-radius:999px;overflow:hidden;flex:none}
 .langs a{font:600 .78rem var(--body);padding:.35rem .6rem;color:var(--ink-2);text-decoration:none;line-height:1.4}
 .langs a[aria-current="true"]{background:var(--sea);color:#fff}
 @media (max-width:900px){nav{display:none}.langs{margin-left:auto}}
 @media (max-width:400px){.bar{gap:.5rem}.logo{font-size:1rem;gap:.4rem}.logo svg{width:26px;height:26px}.langs a{padding:.3rem .45rem}}
 
 /* hero */
-.hero{background:linear-gradient(180deg,var(--sand) 0%,var(--sand) 60%,var(--paper) 100%);overflow:hidden;padding-block:0}
+.hero{background:var(--sand);overflow:hidden;padding-block:0}
 .hero .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:2.5rem;align-items:center;padding-block:3.5rem 3rem}
-.hero h1{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:700;letter-spacing:-.01em;margin-top:.7rem}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:700;letter-spacing:-.02em}
+.ctas .btn{white-space:nowrap}
+.hero .ctas{max-width:28rem}
+.hero .ctas .btn{flex:1 1 auto;justify-content:center}
+.more{display:inline-block;margin-top:1rem;font-weight:600;color:var(--sea);text-underline-offset:3px}
+.more:hover{color:var(--sea-deep)}
 .hero h1 em{font-style:normal;color:var(--sea)}
-.hero .lead{font-size:1.12rem;color:var(--ink-2);margin-top:1rem;max-width:34rem}
+.hero .lead{font-size:1.12rem;color:var(--ink);margin-top:1rem;max-width:34rem}
 .ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
 .rating{display:flex;align-items:center;gap:.6rem;margin-top:1.4rem;font-size:.92rem;color:var(--ink-2)}
-.rating b{font-family:var(--display);font-size:1.3rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.1rem .5rem}
+.rating b{font-family:var(--display);font-size:1.3rem;color:var(--ink);background:var(--sand-2);border-radius:10px;padding:.1rem .5rem}
 .scene{border-radius:160px 160px var(--r) var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sea-deep)}
 .scene img{width:100%;height:100%;object-fit:cover}
 @media (min-width:801px){.hero .scene{margin-right:min(-16px, max(calc(544px - 50vw), -140px))}}
 @media (min-width:801px) and (max-width:1368px){.hero .scene{border-radius:160px 0 0 var(--r)}}
-@media (max-width:800px){.hero .wrap{grid-template-columns:1fr;padding-block:2rem}.scene{aspect-ratio:4/3;border-radius:100px 100px var(--r) var(--r)}}
+@media (max-width:800px){.hero .wrap{grid-template-columns:1fr;gap:0;padding-block:1.5rem 2.5rem}.hero .wrap>div:first-child{display:contents}.hero .scene{order:3;margin-top:1.3rem}.hero .ctas{order:4;margin-top:1.3rem;gap:.6rem;max-width:none}.hero .more{order:5;justify-self:start}.hero .rating{order:6}.scene{aspect-ratio:4/3;border-radius:100px 100px var(--r) var(--r)}}
 
 /* destaques */
-.perks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem 2rem;margin-top:2rem}
-.perk{display:grid;grid-template-columns:44px 1fr;gap:.9rem;align-items:start}
-.ic{width:44px;height:44px;border-radius:50%;background:var(--sand-2);display:grid;place-items:center;color:var(--sea)}
-.perk h3{font-size:1.05rem;margin-bottom:.2rem}
-.perk p{color:var(--ink-2);font-size:.95rem}
-@media (max-width:800px){.perks-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.perks-grid{grid-template-columns:1fr}}
+.perks-photos{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.25rem;margin-top:2rem}
+.perks-photos figure{margin:0;display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.perks-photos img{width:100%;height:clamp(240px,26vw,360px);object-fit:cover;border-radius:var(--r)}
+.perks h3{font-size:1.1rem;margin-bottom:.2rem}
+.perks p{color:var(--ink-2)}
+.perks-more{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem 2rem;margin-top:2rem;padding:1.4rem 1.6rem;background:var(--sand);border-radius:var(--r)}
+@media (max-width:860px){.perks-photos{grid-template-columns:1fr 1fr}.perks-photos .pp-big{grid-column:1/-1}.perks-more{grid-template-columns:1fr}}
+@media (max-width:520px){.perks-photos{grid-template-columns:1fr}.perks-photos img{height:220px}}
 
 /* flats */
 .flats{background:var(--sand)}
 .flats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
-.flat{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.flat{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .flat-cover{aspect-ratio:4/3;background:var(--sand-2);border:0;padding:0;cursor:zoom-in;display:block;width:100%}
 .flat-cover img{width:100%;height:100%;object-fit:cover}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}
-.thumbs button{border:0;padding:0;aspect-ratio:4/3;cursor:zoom-in;background:var(--sand-2);overflow:hidden;border-radius:4px}
+.thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px}
+.thumbs button{border:0;padding:0;height:clamp(64px,8vw,96px);cursor:zoom-in;background:var(--sand-2);overflow:hidden;border-radius:4px}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .flat-body{padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
 .flat-meta{display:flex;flex-wrap:wrap;gap:.4rem}
 .flat-body h3 .area{font-family:var(--body,inherit);font-size:.95rem;font-weight:500;color:var(--ink-2);white-space:nowrap;margin-left:.3rem}
-.chip{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem;color:var(--ink-2)}
+.chip{font-size:.85rem;background:var(--sand);border-radius:999px;padding:.2rem .7rem;color:var(--ink)}
 .flat p{color:var(--ink-2)}
-.flat-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line);flex-wrap:wrap}
+.flat-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:.4rem;flex-wrap:wrap}
 @media (max-width:720px){.flats-grid{grid-template-columns:1fr}}
 
 /* tarifas e regras */
@@ -167,7 +171,7 @@ nav a:hover{color:var(--sea)}
 }
 .faq{margin-top:2.5rem;display:grid;gap:.6rem}
 .faq h3{margin-bottom:.4rem}
-.faq details{border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.faq details{border-radius:var(--r);background:var(--sand)}
 .faq summary{cursor:pointer;padding:1rem 1.2rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--sea);font-size:1.3rem;line-height:1}
@@ -175,7 +179,7 @@ nav a:hover{color:var(--sea)}
 .faq .ans{padding:0 1.2rem 1.2rem;color:var(--ink-2);display:grid;gap:.7rem;max-width:62rem}
 .faq .ans ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem}
 .cancel{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.cancel>div{background:var(--sand);border-radius:10px;padding:1rem}
+.cancel>div{background:var(--paper);border-radius:10px;padding:1rem}
 .cancel h4{margin:0 0 .5rem;color:var(--ink);font-size:.95rem}
 .cancel dl{margin:0;display:grid;gap:.4rem}
 .cancel dl div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.4rem}
@@ -183,17 +187,18 @@ nav a:hover{color:var(--sea)}
 .cancel dd{margin:0;font-weight:600;color:var(--ink);text-align:right}
 @media (max-width:640px){.cancel{grid-template-columns:1fr}}
 @media (min-width:1000px){.faq .ans:has(.cancel){max-width:none}.faq .ans:has(.cancel)>p{max-width:62rem}.cancel dl div{gap:.75rem}.cancel dl{font-size:.95rem}.cancel dt{flex:0 0 auto;white-space:nowrap}}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--sand-2);display:grid;place-items:center;color:var(--sea)}
 .pet{display:grid;grid-template-columns:44px 1fr;gap:.9rem;margin-top:.4rem}
 .pet ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--ink-2)}
-.pet-rule{margin-top:.8rem;padding:.8rem 1rem;background:var(--sand);border-left:4px solid var(--sea);border-radius:8px;color:var(--ink);font-size:.95rem}
+.pet-rule{margin-top:.8rem;padding:.8rem 1rem;background:var(--sand);border-radius:10px;color:var(--ink);font-size:.95rem}
 .pet-rule strong{color:var(--sea-deep)}
-.quiet-rule{display:block;margin-top:.5rem;padding:.5rem .75rem;background:var(--sand);border-left:4px solid var(--sea);border-radius:8px;color:var(--ink);font-weight:500}
+.quiet-rule{display:block;margin-top:.5rem;padding:.6rem .8rem;background:var(--sand);border-radius:10px;color:var(--ink);font-weight:500}
 @media (max-width:760px){.rules-grid{grid-template-columns:1fr}.rules dl div{grid-template-columns:1fr;gap:.1rem}}
 
 /* galeria */
 .g-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.6rem}
-.g-tabs button{font:600 .88rem var(--body);border:1px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
-.g-tabs button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.g-tabs button{font:600 .88rem var(--body);border:0;background:var(--paper);color:var(--ink-2);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.g-tabs button[aria-pressed="true"]{background:var(--sea);color:#fff}
 .g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1.2rem}
 .g-grid button{border:0;padding:0;aspect-ratio:4/3;overflow:hidden;border-radius:10px;cursor:zoom-in;background:var(--sand-2)}
 .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
@@ -215,7 +220,6 @@ nav a:hover{color:var(--sea)}
 
 /* depoimentos */
 .reviews{background:var(--sea-deep);color:#F3F8F8}
-.reviews .eyebrow{color:var(--surf)}
 .r-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
 .score{font-family:var(--display);font-size:3rem;line-height:1}
 .score small{font-size:1rem;opacity:.75}
@@ -232,7 +236,7 @@ blockquote cite{font-style:normal;font-size:.85rem;opacity:.75}
 .beaches{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.5rem}
 .beaches li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:.45rem;gap:1rem}
 .beaches li span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums}
-.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;background:var(--sand)}
+.map{border-radius:var(--r);overflow:hidden;aspect-ratio:1/1;background:var(--sand)}
 .map iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:760px){.loc .wrap{grid-template-columns:1fr}}
 
@@ -243,11 +247,12 @@ blockquote cite{font-style:normal;font-size:.85rem;opacity:.75}
 .contacts a{text-decoration:none}
 .contacts a:hover{color:var(--sea)}
 @media (max-width:760px){.cta .wrap{grid-template-columns:1fr}}
-footer{padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));font-size:.88rem;color:var(--ink-2);border-top:1px solid var(--line)}
+footer{padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));font-size:.88rem;color:var(--ink-2);background:var(--sand-2)}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
-.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);color:#fff}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.g-grid img{transition:none}}
+.wa-float.away{opacity:0;transform:scale(.6);pointer-events:none}
+.wa-float{transition:opacity .25s,transform .25s;position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.g-grid img,.wa-float{transition:none}}
 </style>
 </head>
 <body>
@@ -278,14 +283,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <p class="eyebrow" data-i18n="hero_eyebrow">Tucuns · Armação dos Búzios · RJ</p>
+      
       <h1 data-i18n-html="hero_title">Búzios Flat Pousada, <em>a sua casa em Búzios</em></h1>
       <p class="lead" data-i18n="hero_lead">18 flats com cozinha completa e piscina em Tucuns, perto de Geribá. Estacionamento interno e seu pet é bem-vindo.</p>
       <div class="ctas">
         <a class="btn btn-wa js-wa" href="https://wa.me/5521999936368" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-i18n="cta_wa">Reservar pelo WhatsApp</span></a>
         <a class="btn btn-online" href="https://hotelar.com/buziosflat" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="cta_online">Reservar online</span></a>
-        <a class="btn btn-ghost" href="#flats" data-i18n="cta_flats">Conhecer os flats</a>
-      </div>
+        </div>
+      <a class="more" href="#flats" data-i18n="cta_flats">Conhecer os flats</a>
       <div class="rating"><b>9,6</b><span data-i18n="rating">nota dos hóspedes, em mais de 100 avaliações</span></div>
     </div>
     <div class="scene"><img src="/img/fachada-02.jpg" srcset="/img/fachada-02-m.jpg 900w, /img/fachada-02.jpg 1600w" sizes="(max-width:800px) 100vw, 640px" alt="Fachada da Búzios Flat Pousada com jardim e palmeiras" width="1600" height="1200" fetchpriority="high"></div>
@@ -294,21 +299,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <section class="perks">
   <div class="wrap">
-    <div class="head"><p class="eyebrow" data-i18n="perks_eyebrow">Na pousada</p><h2 data-i18n="perks_title">Tudo o que você precisa para descansar</h2></div>
-    <div class="perks-grid">
-      <div class="perk"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M2 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M8 13V5a2 2 0 0 1 4 0M16 13V5a2 2 0 0 0-4 0M8 9h8"/></svg></div><div><h3 data-i18n="p1t">Piscina e jardim</h3><p data-i18n="p1d">Piscina cercada por 2.000 m² de gramado e árvores.</p></div></div>
-      <div class="perk"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h16a8 8 0 0 1-16 0zM8 18l-2 4M16 18l2 4M9 3c0 2 2 2 2 4M13 3c0 2 2 2 2 4"/></svg></div><div><h3 data-i18n="p2t">Churrasqueiras</h3><p data-i18n="p2d">Churrasqueiras móveis para os hóspedes.</p></div></div>
-      <div class="perk"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><div><h3 data-i18n="p3t">Estacionamento</h3><p data-i18n="p3d">Estacionamento interno e privativo.</p></div></div>
-      <div class="perk"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M12 11c-3 0-6 4.5-6 7a3 3 0 0 0 3 3c1.3 0 2-.6 3-.6s1.7.6 3 .6a3 3 0 0 0 3-3c0-2.5-3-7-6-7z"/></svg></div><div><h3 data-i18n="p4t">Aceitamos pets</h3><p data-i18n="p4d">Cães e gatos viajam com você.</p></div></div>
-      <div class="perk"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 7h.01M12 7h.01M7 14h4"/></svg></div><div><h3 data-i18n="p5t">Cozinha e varanda</h3><p data-i18n="p5d">Cozinha completa e varanda com rede e mesa em todos os flats.</p></div></div>
-      <div class="perk"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a14 14 0 0 1 20 0"/></svg></div><div><h3 data-i18n="p6t">Wi-Fi, TV e ar</h3><p data-i18n="p6d">Wi-Fi, TV a cabo, ar-condicionado e ventilador de teto em todos os flats.</p></div></div>
+    <div class="head"><h2 data-i18n="perks_title">Tudo o que você precisa para descansar</h2></div>
+    <div class="perks-photos">
+      <figure class="pp-big"><img src="/img/piscina-01.jpg" alt="" loading="lazy" width="1400" height="1050"><figcaption><h3 data-i18n="p1t">Piscina e jardim</h3><p data-i18n="p1d">Piscina cercada por 2.000 m² de gramado e árvores.</p></figcaption></figure>
+      <figure><img src="/img/area-05.jpg" alt="" loading="lazy" width="1400" height="1050"><figcaption><h3 data-i18n="p5t">Cozinha e varanda</h3><p data-i18n="p5d">Cozinha completa e varanda com rede e mesa em todos os flats.</p></figcaption></figure>
+      <figure><img src="/img/area-07.jpg" alt="" loading="lazy" width="1400" height="1050"><figcaption><h3 data-i18n="p3t">Estacionamento</h3><p data-i18n="p3d">Estacionamento interno e privativo.</p></figcaption></figure>
+    </div>
+    <div class="perks-more">
+      <div><h3 data-i18n="p2t">Churrasqueiras</h3><p data-i18n="p2d">Churrasqueiras móveis para os hóspedes.</p></div>
+      <div><h3 data-i18n="p4t">Aceitamos pets</h3><p data-i18n="p4d">Cães e gatos viajam com você.</p></div>
+      <div><h3 data-i18n="p6t">Wi-Fi, TV e ar</h3><p data-i18n="p6d">Wi-Fi, TV a cabo, ar-condicionado e ventilador de teto em todos os flats.</p></div>
     </div>
   </div>
 </section>
 
 <section class="flats" id="flats">
   <div class="wrap">
-    <div class="head"><h2 class="eyebrow eyebrow-lg" data-i18n="flats_eyebrow">Nossos flats</h2><p class="sub" data-i18n="flats_sub">São 18 flats em dois andares. Todos têm cozinha equipada, banheiro privativo, ar-condicionado, ventilador de teto, TV a cabo, Wi-Fi e varanda com rede.</p></div>
+    <div class="head"><h2 data-i18n="flats_eyebrow">Nossos flats</h2><p class="sub" data-i18n="flats_sub">São 18 flats em dois andares. Todos têm cozinha equipada, banheiro privativo, ar-condicionado, ventilador de teto, TV a cabo, Wi-Fi e varanda com rede.</p></div>
     <div class="flats-grid">
       <article class="flat" data-set="duplo">
         <button class="flat-cover" data-open="duplo:0"><img src="/img/duplo-06.jpg" alt="Quarto do Flat Duplo com cama de casal" loading="lazy" width="1400" height="1050"></button>
@@ -336,7 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <section class="rules" id="tarifas">
   <div class="wrap">
-    <div class="head"><p class="eyebrow" data-i18n="rules_eyebrow">Regras da pousada</p><h2 data-i18n="rules_title">Bom saber antes de reservar</h2></div>
+    <div class="head"><h2 data-i18n="rules_title">Bom saber antes de reservar</h2></div>
     <div class="rate-wrap">
       <div><h3 data-i18n="rt_daily">Diárias</h3><div class="table-scroll"><table class="rt" id="rt-d"></table></div></div>
       <div><h3 data-i18n="rt_pack">Pacotes de feriado</h3><div class="table-scroll"><table class="rt" id="rt-p"></table></div></div>
@@ -379,7 +386,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <section class="gallery" id="galeria" style="background:var(--sand)">
   <div class="wrap">
-    <div class="head"><p class="eyebrow" data-i18n="gal_eyebrow">Galeria</p><h2 data-i18n="gal_title">Um pouco do que te espera</h2></div>
+    <div class="head"><h2 data-i18n="gal_title">Um pouco do que te espera</h2></div>
     <div class="g-tabs" role="group" aria-label="Galeria"></div>
     <div class="g-grid"></div>
   </div>
@@ -388,7 +395,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="reviews" id="depoimentos">
   <div class="wrap">
     <div class="r-head">
-      <div class="head"><p class="eyebrow" data-i18n="rev_eyebrow">Depoimentos</p><h2 data-i18n="rev_title">O que dizem nossos hóspedes</h2></div>
+      <div class="head"><h2 data-i18n="rev_title">O que dizem nossos hóspedes</h2></div>
       <div class="score">9,6<small> / 10</small></div>
     </div>
     <div class="r-grid">
@@ -403,7 +410,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="loc" id="localizacao">
   <div class="wrap">
     <div style="min-width:0">
-      <div class="head"><p class="eyebrow" data-i18n="loc_eyebrow">Localização</p><h2 data-i18n="loc_title">Perto das melhores praias de Búzios</h2></div>
+      <div class="head"><h2 data-i18n="loc_title">Perto das melhores praias de Búzios</h2></div>
       <p style="margin-top:.8rem;color:var(--ink-2)">Rua Ataliba, 7 · Tucuns · Armação dos Búzios · RJ</p>
       <ul class="beaches">
         <li><span data-i18n="b1">Praias de Tucuns e Geribá</span><span data-i18n="b1d">bem perto</span></li>
@@ -420,7 +427,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <section class="cta" id="contato">
   <div class="wrap">
-    <div class="head"><p class="eyebrow" data-i18n="ct_eyebrow">Contato e reservas</p><h2 data-i18n="cta_title">Escolha suas datas e fale direto com a gente</h2><p class="sub" data-i18n="cta_text">Respondemos rápido pelo WhatsApp. Reservando direto com a pousada, você fala com quem cuida de tudo.</p>
+    <div class="head"><h2 data-i18n="cta_title">Escolha suas datas e fale direto com a gente</h2><p class="sub" data-i18n="cta_text">Respondemos rápido pelo WhatsApp. Reservando direto com a pousada, você fala com quem cuida de tudo.</p>
       <div class="ctas"><a class="btn btn-wa js-wa" href="https://wa.me/5521999936368" target="_blank" rel="noopener" data-i18n="cta_wa">Reservar pelo WhatsApp</a><a class="btn btn-online" href="https://hotelar.com/buziosflat" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="cta_online">Reservar online</span></a></div></div>
     <div class="contacts">
       <a href="https://wa.me/5521999936368" target="_blank" rel="noopener"><strong>WhatsApp</strong> · (21) 99993-6368</a>
@@ -621,6 +628,12 @@ if (PAGE === "pt" && !window.PRERENDER) {
   if (want === "en" || want === "es") location.replace("/" + want + "/" + location.hash);
 }
 setLang(PAGE);
+// Botão verde flutuante: fica escondido enquanto os botões de reserva do topo aparecem na tela
+(() => {
+  const fl = document.querySelector(".wa-float"), top = document.querySelector(".hero .ctas");
+  if (!fl || !top || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e]) => fl.classList.toggle("away", e.isIntersecting)).observe(top);
+})();
 </script>
 </body>
 </html>
